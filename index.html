@@ -7071,9 +7071,9 @@ function xlsx(sheets){const E=new TextEncoder,crcT=Array.from({length:256},(_,n)
  const out=[],cd=[];let o=0;const u=(a,n,v)=>{for(let i=0;i<n;i++)a.push(v>>>8*i&255)};for(const[n,b]of F){const c=crc(b),h=[];u(h,4,0x04034b50);u(h,2,20);u(h,2,0x800);u(h,2,0);u(h,2,0);u(h,2,0x21);u(h,4,c);u(h,4,b.length);u(h,4,b.length);u(h,2,n.length);u(h,2,0);out.push(new Uint8Array(h),n,b);const e=[];u(e,4,0x02014b50);u(e,2,20);u(e,2,20);u(e,2,0x800);u(e,2,0);u(e,2,0);u(e,2,0x21);u(e,4,c);u(e,4,b.length);u(e,4,b.length);u(e,2,n.length);u(e,2,0);u(e,2,0);u(e,2,0);u(e,2,0);u(e,4,0);u(e,4,o);cd.push(new Uint8Array(e),n);o+=h.length+n.length+b.length}
  const cs=cd.reduce((a,b)=>a+b.length,0),z=[];u(z,4,0x06054b50);u(z,2,0);u(z,2,0);u(z,2,F.length);u(z,2,F.length);u(z,4,cs);u(z,4,o);u(z,2,0);return new Blob([...out,...cd,new Uint8Array(z)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
 
-/* ===== إعادة الاختبار بالأسئلة نفسها: لحساب الأستاذة غالية (المشرفة) وحده، لتصوير الشرح =====
+/* ===== إعادة الاختبار بالأسئلة نفسها: لحسابات المعلمين والمشرفين، لا للطلاب ولا الزوار =====
    الأسئلة وترتيب خياراتها تبقى كما هي لكل اختبار حتى تطلب أسئلة جديدة، وتُحفظ على الجهاز نفسه */
-const SQ={nw:0,m:null,id:'',on(){return ME?.role==='sup'},key(){const h=cur();return/^(l-\d+-\d+\/5|mid-\d+|game-\d+|hard-\d+|x-[1-9](-[12])?|pls-[1-9])$/.test(h)?h:''},K(){return'math7-sq:'+ME.id},
+const SQ={nw:0,m:null,id:'',on(){return!!ME?.staff},key(){const h=cur();return/^(l-\d+-\d+\/5|mid-\d+|game-\d+|hard-\d+|x-[1-9](-[12])?|pls-[1-9])$/.test(h)?h:''},K(){return'math7-sq:'+ME.id},
  all(){if(this.id!==ME.id){this.id=ME.id;try{this.m=JSON.parse(localStorage.getItem(this.K())||'[]')}catch(e){this.m=[]}if(!Array.isArray(this.m))this.m=[]}return this.m},
  has(){const k=this.on()&&this.key();return!!k&&this.all().some(x=>x[0]===k)},
  put(k,s){const a=this.m=[[k,s],...this.all().filter(x=>x[0]!==k)].slice(0,60);/* سقف للحجم حتى لا يضيق مكان حفظ التقدم */let n=0,z=0;for(const x of a){z+=x[1].length;if(z>7e5&&n)break;n++}for(;;n=n>>1){try{localStorage.setItem(this.K(),JSON.stringify(a.slice(0,n)));break}catch(e){if(!n)break}}},
