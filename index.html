@@ -7950,7 +7950,7 @@ const IF=HF?gl.RGBA16F:gl.RGBA8,TY=HF?gl.HALF_FLOAT:gl.UNSIGNED_BYTE;let W=0,Hh=
 const tg=(w,h)=>{w=Math.max(2,w|0);h=Math.max(2,h|0);const x=dt(w,h,null,IF,gl.RGBA,TY,gl.LINEAR),f=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,f);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,x,0);return{t:x,f,w,h}},free=()=>{if(rt)for(const o of[rt.s,...rt.d,...rt.u,rt.a]){gl.deleteTexture(o.t);gl.deleteFramebuffer(o.f)}rt=null};
 /* درجات الجودة: [دقة الشاشة، عينات تنعيم لكل بكسل] */
 const QL=[[.42,1],[.55,1],[.7,1],[.85,1],[1,1],[1,2],[1.25,2],[1.5,2],[1.5,4],[2,4]];
-let q=LUX.q0?LUX.q0===1?8:LUX.q0-10:GL===2?5:2,lo=0,top=QL.length-1;
+let q=LUX.q0?LUX.q0===1?8:LUX.q0-10:GL===2?5:2,/* لا فائدة من دقة أعلى من الشاشة */top=devicePixelRatio>=1.8?9:devicePixelRatio>=1.4?7:devicePixelRatio>=1.2?6:5;
 const size=()=>{const dp=devicePixelRatio||1,s=Math.min(QL[q][0],Math.max(1,dp))*(QL[q][0]<1?Math.min(dp,1.25):1),cw=innerWidth*Math.min(dp,2)|0,ch=innerHeight*Math.min(dp,2)|0;if(cw!==CW||ch!==CH&&(Math.abs(ch-CH)>150||innerWidth>900)){CW=cw;CH=ch;cv.width=cw;cv.height=ch;W=0}const w=Math.max(32,Math.min(CW,CW/Math.min(dp,2)*s)|0),h=Math.max(32,Math.round(w*CH/CW));if(rt&&w===W&&h===Hh)return;free();W=w;Hh=h;const d=[],u=[];let a=w,b=h;for(let i=0;i<6;i++){a=Math.max(2,a>>1);b=Math.max(2,b>>1);d.push(tg(a,b));if(i<5)u.push(tg(a,b))}rt={s:tg(w,h),d,u,a:tg(d[2].w,d[2].h)}};
 /* ---- النجوم والكواكب الساقطة ---- */
 const KD=[[[1.,.80,.42],1,.62,58],[[.42,.62,.95],0,.95,74],[[.55,.72,1.],1,.46,49],[[.86,.56,.36],0,.74,63],[[1.,.45,.22],1,.88,81],[[.62,.85,.72],0,.55,54]];
@@ -7972,7 +7972,7 @@ const tune=d=>{const per=1000/60;if(++warm<20)return;cnt++;if(d>rf*dv*1.55)late+
  if(cnt<50)return;const lr=late/cnt,m=gt.length>3?gt.sort((a,b)=>a-b)[gt.length*.7|0]:null;cnt=late=0;gt=[];const set=n=>{n=Math.max(0,Math.min(top,mx,n));if(n!==q){q=n;W=0;warm=6}};
  const r=q<top?QL[q+1][0]**2*QL[q+1][1]/(QL[q][0]**2*QL[q][1]):9;
  /* زمن المعالج الرسومي يبدو أطول حين يخفّض الجهاز سرعته، فالحكم للإطارات المتأخرة: نجرّب درجة أعلى، ونرجع عنها إن تأخرت */
- if(lr>.1){if(q>0){mx=q-1;mt=performance.now()+(tr++?6e5:3e4)}good=0;set(q-(lr>.5?2:1));if(q===0&&lr>.6&&!TON.w){TON.w=1;toast('هذا الثيم ثقيل على هذا الجهاز.','الثيم النجمي',()=>setTheme('stars'))}}else if(lr<.04){good++;if(performance.now()>mt)mx=9;if(q<mx&&(m!==null&&m*r<11||good>=3)){good=0;set(q+1)}}};
+ if(lr>.1){if(q>0){mx=q-1;mt=performance.now()+(tr++?36e5:6e4)}good=0;set(q-(lr>.5?2:1));if(q===0&&lr>.6&&!TON.w){TON.w=1;toast('هذا الثيم ثقيل على هذا الجهاز.','الثيم النجمي',()=>setTheme('stars'))}}else if(lr<.04){good++;if(performance.now()>mt)mx=9;if(q<mx&&(m!==null&&m*r<11||good>=3)){good=0;set(q+1)}}};
 const loop=id=>n=>{if(id!==rid||!run||!cv.isConnected||gl.isContextLost())return;requestAnimationFrame(loop(id));if(thPause()){last=0;return}if(hz){if(last)hz.push(n-last);last=n;if(hz.length>=24){hz.sort((a,b)=>a-b);rf=Math.max(4,hz[6]);if(rf>18)rf=16.67;dv=Math.max(1,Math.round(1000/rf/60));hz=null;last=0}else{T+=.0166;frame(.0166);return}}
  if(++fc%dv)return;const d=last?n-last:rf*dv;last=n;const s=Math.min(d,50)/1000;T+=s;cx+=(mxp-cx)*(1-Math.exp(-s*2.4));cy+=(myp-cy)*(1-Math.exp(-s*2.4));if(TQ&&!tq&&!LUX.q0){tq=gl.createQuery();gl.beginQuery(TQ.TIME_ELAPSED_EXT,tq);frame(s);gl.endQuery(TQ.TIME_ELAPSED_EXT)}else frame(s);if(d<250&&!LUX.q0)tune(d)};
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();run=false});cv.addEventListener('webglcontextrestored',()=>{lux=null;thK='';thApply()});
