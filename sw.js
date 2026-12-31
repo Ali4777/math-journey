@@ -1,5 +1,5 @@
 /* رحلة الرياضيات: يفتح الموقع بلا إنترنت. يعرض النسخة المحفوظة فورًا، ويجلب الأحدث في الخلفية */
-const K='math-journey-v1',PG='./index.html',FL=['./index.html','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-32.png','./manifest.webmanifest'];
+const K='math-journey-v1',PG='./index.html',FL=['./index.html','./fonts-1.css','./icon.svg','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./favicon-32.png','./manifest.webmanifest'];
 const sig=r=>r.headers.get('etag')||r.headers.get('last-modified')||'';
 self.addEventListener('install',e=>e.waitUntil(caches.open(K).then(c=>c.addAll(FL.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(a=>Promise.all(a.filter(k=>k.startsWith('math-journey-')&&k!==K).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
